@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Micky</title>
+
+  <style>
+    body {
+      background-color: #f9d1d9;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      overflow: hidden;
+    }
+
+    body.show {
+      opacity: 1;
+    }
+
+    h1 {
+      color: #838f58;
+      animation: floatTitle 3s ease-in-out infinite;
+    }
+
+    @keyframes floatTitle {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    img {
+      width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+      animation: softAppear 1.5s ease forwards;
+    }
+
+    @keyframes softAppear {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .button {
+      display: block;
+      margin: 12px auto;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ffb6d9;
+      cursor: pointer;
+      width: 230px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background-color: #ff66b2;
+      color: white;
+      transform: scale(1.08);
+      box-shadow: 0 0 15px #ff99cc;
+    }
+
+    /* 💖 หัวใจลอย */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-110vh); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <img src="images/micky.jpg">
+
+  <h1>Wanna Call With Tate?</h1>
+  <p>your life depends on your choice </p>
+
+  <a href="page2.html">
+    <button class="button">Yes, Do it now</button>
+  </a>
+
+  <a href="page3.html">
+    <button class="button">Hmmm.. I have to think about it</button>
+  </a>
+
+  <a href="page4.html">
+    <button class="button">No, Sorry</button>
+  </a>
+
+  <script>
+    // ✨ fade-in ตอนโหลด
+    window.onload = function() {
+      document.body.classList.add("show");
+      createHearts();
+    };
+
+    function createHearts() {
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = ":p";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
